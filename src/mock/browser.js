@@ -40,7 +40,7 @@ if (import.meta.env.DEV && isBrowser()) {
   };
 
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
+    const url = typeof input === "string" ? input : (input?.url ?? "");
     const match = /^https?:\/\/(?:hoverfy|vrp|nui-fallback)\/(.+)$/.exec(url);
     if (!match) return realFetch(input, init);
 
